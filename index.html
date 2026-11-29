@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0d19">
+<meta name="description" content="CHAPI Digital Store - Premium Digital Marketplace">
+<title>CHAPI DIGITAL STORE</title>
+<style>
+:root{
+ --bg:#090b16;--panel:#111426;--card:#171b30;
+ --gold:#f5c75e;--purple:#8050ef;--text:#f5f5fc;
+ --muted:#969bb2;--line:#292d43;--green:#42d6a0;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:Arial,sans-serif;line-height:1.5}
+button,input{font:inherit}
+button{cursor:pointer}
+header{position:sticky;top:0;z-index:20;background:#0d1020ed;
+border-bottom:1px solid var(--line);backdrop-filter:blur(15px)}
+.nav{max-width:1250px;margin:auto;padding:15px 20px;
+display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:900}
+.logo-icon{background:linear-gradient(135deg,#8250f5,#e4b84d);
+padding:10px;border-radius:12px;color:white}
+.gold{color:var(--gold)}
+.navlinks{display:flex;gap:20px;align-items:center}
+a{color:inherit;text-decoration:none}
+.navlinks a{font-size:13px;color:var(--muted)}
+.navlinks a:hover{color:var(--gold)}
+.actions{display:flex;gap:8px}
+.btn{border:1px solid var(--line);border-radius:10px;
+padding:10px 15px;background:var(--card);color:white}
+.primary{background:linear-gradient(110deg,#7041e9,#a46af6);
+border:0;font-weight:bold}
+.container{max-width:1200px;margin:auto;padding:25px 20px}
+.hero{background:radial-gradient(circle at 85% 30%,#42257b 0,transparent 36%),
+linear-gradient(120deg,#171a35,#101326);
+border:1px solid #353052;border-radius:25px;padding:55px 35px;
+position:relative;overflow:hidden}
+.hero h1{font-size:clamp(35px,7vw,65px);line-height:1.1;
+max-width:700px;margin:15px 0}
+.hero p{color:#b7b8cb;max-width:530px}
+.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px;font-weight:bold}
+.hero-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+.stat{background:var(--panel);padding:17px;border:1px solid var(--line);border-radius:15px}
+.stat strong{font-size:23px;color:var(--gold);display:block}
+.stat small{color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:center;
+gap:12px;flex-wrap:wrap;margin:38px 0 18px}
+.section-head h2{margin:0;font-size:23px}
+.searchbar{display:flex;gap:8px;flex-wrap:wrap}
+.searchbar input{background:var(--panel);border:1px solid var(--line);
+color:white;border-radius:10px;padding:12px;min-width:220px}
+.categories{display:flex;gap:9px;overflow-x:auto;padding:4px 0 15px}
+.cat{white-space:nowrap;border:1px solid var(--line);background:var(--panel);
+color:#c7c9da;border-radius:30px;padding:9px 16px}
+.cat.active{background:var(--purple);color:white;border-color:var(--purple)}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.product{background:var(--panel);border:1px solid var(--line);
+border-radius:17px;overflow:hidden;transition:.2s}
+.product:hover{transform:translateY(-4px);border-color:#8d66dc}
+.art{height:155px;display:grid;place-items:center;font-size:55px;
+background:linear-gradient(135deg,#30215d,#17223e);position:relative}
+.art span{filter:drop-shadow(0 8px 12px #0008)}
+.tag{position:absolute;top:10px;left:10px;background:#8050ef;
+font-size:10px;padding:5px 9px;border-radius:20px}
+.heart{position:absolute;right:10px;top:9px;background:#111827cc;
+border:0;border-radius:50%;padding:7px;color:white}
+.product-info{padding:14px}
+.product-info h3{font-size:15px;margin:5px 0}
+.product-info p{color:var(--muted);font-size:12px;margin:5px 0}
+.rating{color:var(--gold);font-size:12px}
+.price{font-weight:bold;font-size:18px;color:var(--gold)}
+.product-bottom{display:flex;justify-content:space-between;align-items:center;
+gap:6px;margin-top:13px}
+.add{background:var(--purple);color:white;border:0;padding:9px 11px;
+border-radius:9px;font-size:12px}
+.empty{color:var(--muted);text-align:center;padding:35px;grid-column:1/-1}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.feature{background:var(--panel);border:1px solid var(--line);
+border-radius:16px;padding:22px}
+.feature .emoji{font-size:27px}
+.feature h3{margin:8px 0}
+.feature p{color:var(--muted);font-size:13px}
+footer{border-top:1px solid var(--line);margin-top:60px;
+background:#0d1020;padding:35px 20px;color:var(--muted)}
+.footer-inner{max-width:1200px;margin:auto;display:flex;
+justify-content:space-between;gap:25px;flex-wrap:wrap}
+footer strong{color:white}
+footer a{margin-right:12px;font-size:13px}
+.overlay{position:fixed;inset:0;background:#000a;z-index:40;
+display:none;justify-content:center;align-items:center;padding:15px}
+.overlay.show{display:flex}
+.modal{background:var(--panel);border:1px solid var(--line);
+border-radius:18px;padding:22px;width:100%;max-width:440px;
+max-height:85vh;overflow:auto}
+.modal-head{display:flex;justify-content:space-between;align-items:center}
+.modal h2{margin-top:0}
+.modal p{color:var(--muted)}
+.close{background:none;border:0;color:white;font-size:25px}
+.cart-item{display:flex;justify-content:space-between;
+border-bottom:1px solid var(--line);padding:12px 0;gap:10px}
+.full{width:100%;margin-top:12px}
+.mobile-menu{display:none}
+.notice{font-size:12px;color:var(--muted);margin-top:15px}
+@media(max-width:850px){
+ .products{grid-template-columns:repeat(2,1fr)}
+ .navlinks{display:none}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .features{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
+ .container{padding:17px 13px}
+ .hero{padding:35px 20px}
+ .products{gap:10px}
+ .art{height:125px}
+ .product-info{padding:10px}
+ .product-info h3{font-size:13px}
+ .add{padding:8px;font-size:11px}
+ .features{grid-template-columns:1fr}
+ .logo{font-size:16px}
+ .actions .btn{padding:8px}
+}
+</style>
+</head>
+<body>
+<header>
+ <nav class="nav">
+  <a href="#" class="logo"><span class="logo-icon">▣</span>
+   <span>CHAPI <span class="gold">DIGITAL STORE</span></span>
+  </a>
+  <div class="navlinks">
+   <a href="#home">Home</a>
+   <a href="#products">Marketplace</a>
+   <a href="#features">Features</a>
+   <a href="#seller">Sell with us</a>
+  </div>
+  <div class="actions">
+   <button class="btn" onclick="showCart()">🛒 <span id="cartCount">0</span></button>
+   <button class="btn primary" onclick="showModal('account')">Sign in</button>
+  </div>
+ </nav>
+</header>
+
+<main class="container" id="home">
+ <section class="hero">
+  <div class="eyebrow">WELCOME TO THE FUTURE OF DIGITAL COMMERCE</div>
+  <h1>Your Digital World.<br><span class="gold">One Marketplace.</span></h1>
+  <p>Discover premium digital products, learn new skills, and explore a world of creativity in one place.</p>
+  <div class="hero-buttons">
+   <a href="#products" class="btn primary">Explore Marketplace →</a>
+   <a href="#seller" class="btn">Become a Seller</a>
+  </div>
+ </section>
+
+ <section class="stats">
+  <div class="stat"><strong>∞</strong><small>Digital Possibilities</small></div>
+  <div class="stat"><strong>24/7</strong><small>Marketplace Access</small></div>
+  <div class="stat"><strong>Global</strong><small>Digital Community</small></div>
+  <div class="stat"><strong>All-in-One</strong><small>Digital Shopping</small></div>
+ </section>
+
+ <section id="products">
+  <div class="section-head">
+   <h2>Discover Products</h2>
+   <div class="searchbar">
+    <input id="search" placeholder="Search digital products..." oninput="renderProducts()">
+   </div>
+  </div>
+  <div class="categories" id="categories"></div>
+  <div class="products" id="productsGrid"></div>
+ </section>
+
+ <section id="features">
+  <div class="section-head"><h2>Why CHAPI?</h2></div>
+  <div class="features">
+   <div class="feature"><div class="emoji">🌍</div><h3>Global Marketplace</h3><p>Discover digital products from different creators.</p></div>
+   <div class="feature"><div class="emoji">🔒</div><h3>Security First</h3><p>Designed with secure accounts and protected digital access in mind.</p></div>
+   <div class="feature"><div class="emoji">⚡</div><h3>Instant Access</h3><p>Digital products are designed for convenient online delivery.</p></div>
+   <div class="feature"><div class="emoji">💎</div><h3>Premium Quality</h3><p>Explore creative and educational digital resources.</p></div>
+   <div class="feature"><div class="emoji">🤝</div><h3>Creator Community</h3><p>A place for buyers and digital creators.</p></div>
+   <div class="feature"><div class="emoji">📊</div><h3>Seller Tools</h3><p>Tools planned for managing products and sales.</p></div>
+  </div>
+ </section>
+
+ <section id="seller">
+  <div class="section-head"><h2>Start Selling on CHAPI</h2></div>
+  <div class="hero">
+   <div class="eyebrow">FOR DIGITAL CREATORS</div>
+   <h1>Turn your creativity into opportunity.</h1>
+   <p>Showcase your digital products and grow your creator business.</p>
+   <button class="btn primary" onclick="showModal('seller')">Explore Seller Center →</button>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="footer-inner">
+  <div><strong>CHAPI DIGITAL STORE</strong><p>Premium Digital Marketplace</p><small>Made by Keabzend</small></div>
+  <div><strong>Explore</strong><p><a href="#products">Marketplace</a><a href="#seller">Sell</a><a href="#features">About</a></p></div>
+  <div><strong>Support</strong><p><a href="mailto:support@example.com">Contact</a></p></div>
+ </div>
+ <p style="text-align:center;font-size:12px;margin-top:25px">© 2026 CHAPI DIGITAL STORE. All rights reserved.</p>
+</footer>
+
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()">
+ <div class="modal">
+  <div class="modal-head"><h2 id="modalTitle">CHAPI</h2>
+   <button class="close" onclick="closeModal()">×</button>
+  </div>
+  <div id="modalContent"></div>
+ </div>
+</div>
+
+<script>
+const categories=["All","E-books","Templates","Courses","Graphics","Software","Audio"];
+const products=[
+ {id:1,name:"The Digital Success Guide",cat:"E-books",price:12,icon:"📘",rating:5,desc:"A sample digital reading product.",tag:"POPULAR"},
+ {id:2,name:"Modern Business Templates",cat:"Templates",price:18,icon:"📊",rating:5,desc:"A sample collection of templates.",tag:"FEATURED"},
+ {id:3,name:"Creative Design Masterclass",cat:"Courses",price:35,icon:"🎓",rating:5,desc:"A sample online learning product.",tag:"NEW"},
+ {id:4,name:"Premium Icon Collection",cat:"Graphics",price:9,icon:"🎨",rating:4,desc:"A sample creative asset collection.",tag:"POPULAR"},
+ {id:5,name:"Productivity Toolkit",cat:"Software",price:15,icon:"⚙️",rating:5,desc:"A sample productivity resource.",tag:"NEW"},
+ {id:6,name:"Music Production Pack",cat:"Audio",price:22,icon:"🎧",rating:5,desc:"A sample audio resource.",tag:"FEATURED"},
+ {id:7,name:"Business E-book Collection",cat:"E-books",price:25,icon:"📚",rating:4,desc:"A sample collection of digital books.",tag:"POPULAR"},
+ {id:8,name:"Social Media Design Kit",cat:"Graphics",price:14,icon:"✨",rating:5,desc:"A sample social media design kit.",tag:"NEW"}
+];
+let active="All",cart=[],wishlist=[];
+function renderCategories(){
+ document.getElementById("categories").innerHTML=categories.map(c=>
+ `<button class="cat ${active===c?'active':''}" onclick="setCategory('${c}')">${c}</button>`
+ ).join("");
+}
+function setCategory(c){active=c;renderCategories();renderProducts()}
+function renderProducts(){
+ let q=document.getElementById("search").value.toLowerCase();
+ let list=products.filter(p=>(active==="All"||p.cat===active)&&
+ (p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)));
+ document.getElementById("productsGrid").innerHTML=list.length?list.map(p=>`
+ <article class="product">
+  <div class="art"><span>${p.icon}</span><span class="tag">${p.tag}</span>
+   <button class="heart" onclick="toggleWish(${p.id})">${wishlist.includes(p.id)?"❤️":"♡"}</button>
+  </div>
+  <div class="product-info">
+   <small class="gold">${p.cat}</small>
+   <h3>${p.name}</h3>
+   <p>${p.desc}</p>
+   <div class="rating">★★★★★ <span style="color:var(--muted)">(${p.rating}.0)</span></div>
+   <div class="product-bottom"><span class="price">$${p.price}</span>
+    <button class="add" onclick="addCart(${p.id})">＋ Add</button></div>
+   <button class="btn full" onclick="details(${p.id})">View Details</button>
+  </div>
+ </article>`).join(""):`<div class="empty">No products found. Try another search.</div>`;
+}
+function toggleWish(id){
+ if(wishlist.includes(id))wishlist=wishlist.filter(x=>x!==id);
+ else wishlist.push(id);
+ renderProducts();
+}
+function addCart(id){cart.push(id);document.getElementById("cartCount").textContent=cart.length}
+function showCart(){
+ document.getElementById("modalTitle").textContent="Your Shopping Cart";
+ let total=cart.reduce((s,id)=>s+products.find(p=>p.id===id).price,0);
+ document.getElementById("modalContent").innerHTML=`
+ ${cart.length?cart.map((id,i)=>{let p=products.find(x=>x.id===id);return `
+ <div class="cart-item"><span>${p.icon} ${p.name}</span><strong>$${p.price}
+ <button class="close" onclick="removeCart(${i})">×</button></strong></div>`}).join(""):'<p>Your cart is empty.</p>'}
+ <h3>Total: $${total.toFixed(2)}</h3>
+ <p class="notice">Demo cart only. Real checkout requires a connected backend and verified payment provider.</p>`;
+ openModal();
+}
+function removeCart(i){cart.splice(i,1);document.getElementById("cartCount").textContent=cart.length;showCart()}
+function details(id){
+ let p=products.find(x=>x.id===id);
+ document.getElementById("modalTitle").textContent=p.name;
+ document.getElementById("modalContent").innerHTML=`
+ <div style="font-size:65px;text-align:center">${p.icon}</div>
+ <p>${p.desc}</p><p>Category: ${p.cat}</p>
+ <h2 class="gold">$${p.price}</h2>
+ <p class="notice">Sample product. This is not an actual purchasable download yet.</p>
+ <button class="btn primary full" onclick="addCart(${id});closeModal()">Add to Cart</button>`;
+ openModal();
+}
+function showModal(type){
+ document.getElementById("modalTitle").textContent=
+ type==="seller"?"Seller Center":"Welcome to CHAPI";
+ document.getElementById("modalContent").innerHTML=type==="seller"?`
+ <p>Become a digital creator on CHAPI.</p>
+ <button class="btn primary full" onclick="alert('Seller registration requires backend setup.')">Seller Registration</button>
+ <p class="notice">Seller accounts are not connected yet.</p>`:`
+ <p>Create an account or sign in to your marketplace.</p>
+ <input class="btn full" style="text-align:left" placeholder="Email address">
+ <input class="btn full" style="text-align:left" placeholder="Password" type="password">
+ <button class="btn primary full" onclick="alert('Authentication will be connected in the backend stage.')">Sign In</button>
+ <p class="notice">Demo interface only. Real authentication is not connected yet.</p>`;
+ openModal();
+}
+function openModal(){document.getElementById("overlay").classList.add("show")}
+function closeModal(){document.getElementById("overlay").classList.remove("show")}
+renderCategories();renderProducts();
+</script>
+</body>
+</html>
