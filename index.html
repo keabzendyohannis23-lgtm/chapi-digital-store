@@ -302,5 +302,34 @@ function openModal(){document.getElementById("overlay").classList.add("show")}
 function closeModal(){document.getElementById("overlay").classList.remove("show")}
 renderCategories();renderProducts();
 </script>
+ <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+  import { getAuth } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+  import { getFirestore } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+  // Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyCauGxkMazQNJn2E4YkmPxqsdaxsH4qBq0",
+  authDomain: "chapi-digital-store.firebaseapp.com",
+  projectId: "chapi-digital-store",
+  storageBucket: "chapi-digital-store.firebasestorage.app",
+  messagingSenderId: "41322817355",
+  appId: "1:41322817355:web:53973df331f765f8156ace"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  window.chapiFirebase = { app, auth, db };
+ </script>
 </body>
 </html>
